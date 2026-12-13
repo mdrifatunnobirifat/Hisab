@@ -27,6 +27,11 @@ async function request(url, options = {}) {
   const res = await fetch(url, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 404 && !isSupabaseConfigured && url.startsWith('/api/')) {
+      throw new Error(
+        'Server /api not found (404). On Vercel, add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Project Settings → Environment Variables and Redeploy.'
+      );
+    }
     throw new Error(data.error || `Request failed (${res.status})`);
   }
   return data;
