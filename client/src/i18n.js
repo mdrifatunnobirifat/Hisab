@@ -72,6 +72,8 @@ export const translations = {
     mealPerDayCol: 'Meal/Day',
     totalMealRow: 'TOTAL MEAL',
     saveSheetBtn: 'Save Changes',
+    downloadChart: 'Download Full Chart (Excel)',
+    printChart: 'Print / PDF',
     unsavedChanges: 'Unsaved',
     savedSuccess: 'Saved!',
 
@@ -218,6 +220,8 @@ export const translations = {
     mealPerDayCol: 'মোট/দিন',
     totalMealRow: 'মোট মিল',
     saveSheetBtn: 'পরিবর্তন সেভ',
+    downloadChart: 'সম্পূর্ণ চার্ট ডাউনলোড (Excel)',
+    printChart: 'প্রিন্ট / PDF',
     unsavedChanges: 'সেভ হয়নি',
     savedSuccess: 'সেভ হয়েছে!',
 

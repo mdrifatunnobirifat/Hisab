@@ -60,12 +60,12 @@ export default function AuthScreen({
       : t.mealModeLunchDinner;
 
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-sky-50 via-white to-orange-50/40 text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
+    <div className={`min-h-screen bg-gradient-to-b from-sky-50/50 via-white to-orange-50/30 text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
       {/* Header */}
-      <header className="border-b-2 border-slate-900 bg-white">
+      <header className="border-b border-slate-700 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-slate-900 bg-sky-500 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-sky-500 text-white">
               <FileSpreadsheet className="h-6 w-6" />
             </div>
             <div>
@@ -77,7 +77,7 @@ export default function AuthScreen({
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
-            className="inline-flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-orange-100 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-orange-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-orange-50 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-orange-100"
           >
             <Languages className="h-4 w-4 text-orange-600" />
             <span>{t.switchLang}</span>
@@ -94,17 +94,17 @@ export default function AuthScreen({
           </div>
 
           {/* Password-Protected Pages Directory */}
-          <section className="overflow-hidden rounded-xl border-2 border-slate-900 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-slate-900 bg-sky-100 px-4 py-3">
+          <section className="overflow-hidden rounded-xl border border-slate-800 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-700 bg-sky-50 px-4 py-3">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <Lock className="h-4 w-4 text-sky-700" />
+                <Lock className="h-4 w-4 text-sky-600" />
                 <span>{t.homeBrowseTitle}</span>
               </div>
-              <span className="rounded-md border border-slate-900 bg-white px-2 py-0.5 text-xs font-bold text-slate-900">
+              <span className="rounded-md border border-slate-700 bg-white px-2 py-0.5 text-xs font-bold text-slate-900">
                 {publicData.rooms.length}
               </span>
             </div>
-            <div className="divide-y-2 divide-slate-800">
+            <div className="divide-y divide-slate-300">
               {publicData.rooms.length === 0 ? (
                 <div className="px-4 py-5 text-sm text-slate-600">
                   {lang === 'bn'
@@ -117,7 +117,7 @@ export default function AuthScreen({
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-slate-900">{rm.name}</span>
-                        <span className="rounded border border-slate-900 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">
+                        <span className="rounded border border-slate-700 bg-sky-50 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-800">
                           {rm.room_code}
                         </span>
                       </div>
@@ -137,7 +137,7 @@ export default function AuthScreen({
                         onSelectRoomBeforeAuth(rm.name);
                         document.getElementById('hisab-auth-phone')?.focus();
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-slate-900 bg-sky-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-600"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-sky-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-600"
                     >
                       <Lock className="h-3.5 w-3.5" />
                       <span>{t.openWithPassword}</span>
@@ -149,17 +149,17 @@ export default function AuthScreen({
           </section>
 
           {/* Calculation Templates */}
-          <section className="overflow-hidden rounded-xl border-2 border-slate-900 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-slate-900 bg-orange-100 px-4 py-3">
+          <section className="overflow-hidden rounded-xl border border-slate-800 bg-white">
+            <div className="flex items-center justify-between border-b border-slate-700 bg-orange-50 px-4 py-3">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
                 <LayoutTemplate className="h-4 w-4 text-orange-600" />
                 <span>{t.homeTemplatesTitle}</span>
               </div>
-              <span className="rounded-md border border-slate-900 bg-white px-2 py-0.5 text-xs font-bold text-slate-900">
+              <span className="rounded-md border border-slate-700 bg-white px-2 py-0.5 text-xs font-bold text-slate-900">
                 {publicData.templates.length}
               </span>
             </div>
-            <div className="divide-y-2 divide-slate-800">
+            <div className="divide-y divide-slate-300">
               {publicData.templates.map((tpl) => (
                 <div key={tpl.id} className="flex items-center justify-between gap-3 px-4 py-3">
                   <div>
@@ -179,7 +179,7 @@ export default function AuthScreen({
                       onSelectTemplateBeforeAuth(tpl.id);
                       document.getElementById('hisab-auth-phone')?.focus();
                     }}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-slate-900 bg-orange-400 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-orange-500 hover:text-white"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-orange-400 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-500"
                   >
                     <span>{t.useTemplate}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -192,8 +192,8 @@ export default function AuthScreen({
 
         {/* Right: Clean Login / Create Account */}
         <div className="lg:col-span-5">
-          <div className="rounded-2xl border-2 border-slate-900 bg-white p-6">
-            <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border-2 border-slate-900 bg-sky-50 p-1">
+          <div className="rounded-2xl border border-slate-800 bg-white p-6">
+            <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl border border-slate-700 bg-sky-50 p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -202,7 +202,7 @@ export default function AuthScreen({
                 }}
                 className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${
                   mode === 'login'
-                    ? 'border-2 border-slate-900 bg-sky-500 text-white'
+                    ? 'border border-slate-800 bg-sky-600 text-white'
                     : 'text-slate-800 hover:bg-sky-100'
                 }`}
               >
@@ -217,7 +217,7 @@ export default function AuthScreen({
                 }}
                 className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${
                   mode === 'register'
-                    ? 'border-2 border-slate-900 bg-orange-500 text-white'
+                    ? 'border border-slate-800 bg-orange-500 text-white'
                     : 'text-slate-800 hover:bg-orange-100'
                 }`}
               >
@@ -227,7 +227,7 @@ export default function AuthScreen({
             </div>
 
             {error && (
-              <div className="mb-4 rounded-xl border-2 border-rose-700 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-800">
+              <div className="mb-4 rounded-xl border border-rose-700 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-800">
                 {error}
               </div>
             )}
@@ -242,7 +242,7 @@ export default function AuthScreen({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={lang === 'bn' ? 'যেমন: শরিফ' : 'e.g. Sharif'}
-                    className="w-full rounded-xl border-2 border-slate-900 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
+                    className="w-full rounded-xl border border-slate-700 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
                   />
                 </div>
               )}
@@ -256,7 +256,7 @@ export default function AuthScreen({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full rounded-xl border-2 border-slate-900 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
+                  className="w-full rounded-xl border border-slate-700 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
                 />
               </div>
 
@@ -269,14 +269,14 @@ export default function AuthScreen({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••"
-                  className="w-full rounded-xl border-2 border-slate-900 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
+                  className="w-full rounded-xl border border-slate-700 bg-white px-3.5 py-2.5 text-base font-medium outline-none focus:bg-sky-50/40"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full rounded-xl border-2 border-slate-900 px-4 py-3 text-base font-bold text-white disabled:opacity-60 ${
+                className={`w-full rounded-xl border border-slate-800 px-4 py-3 text-base font-bold text-white disabled:opacity-60 ${
                   mode === 'login' ? 'bg-sky-600 hover:bg-sky-700' : 'bg-orange-500 hover:bg-orange-600'
                 }`}
               >

@@ -8,9 +8,12 @@ import {
   Check,
   SlidersHorizontal,
   LayoutTemplate,
+  Download,
+  Printer,
 } from 'lucide-react';
 import { api } from '../api.js';
 import { formatMoney, formatNumber } from '../i18n.js';
+import { downloadFullHisabCsv } from '../lib/exportChart.js';
 
 export default function OverviewTab({ summary, month, t, lang, currentUser, onRefresh }) {
   const { room, basaVara, calculations } = summary;
@@ -147,7 +150,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
   const renderBadge = (amount) => {
     if (Math.abs(amount) < 0.01) {
       return (
-        <span className="inline-flex items-center gap-1 rounded border border-slate-900 bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-800">
+        <span className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-800">
           <CheckCircle2 className="h-3.5 w-3.5" />
           {t.settled}
         </span>
@@ -155,14 +158,14 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
     }
     if (amount > 0) {
       return (
-        <span className="inline-flex items-center gap-1 rounded border border-slate-900 bg-sky-100 px-2 py-0.5 text-xs font-bold text-slate-900">
+        <span className="inline-flex items-center gap-1 rounded border border-slate-700 bg-sky-100 px-2 py-0.5 text-xs font-bold text-slate-900">
           <TrendingUp className="h-3.5 w-3.5 text-sky-700" />
           +{formatMoney(amount)} {t.willGetBack}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 rounded border border-slate-900 bg-orange-200 px-2 py-0.5 text-xs font-bold text-slate-950">
+      <span className="inline-flex items-center gap-1 rounded border border-slate-700 bg-orange-100 px-2 py-0.5 text-xs font-bold text-slate-900">
         <TrendingDown className="h-3.5 w-3.5 text-orange-700" />
         -{formatMoney(Math.abs(amount))} {t.needsToPay}
       </span>
@@ -183,53 +186,72 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
     <div className="space-y-5">
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border-2 border-slate-900 bg-sky-50 p-3.5">
+        <div className="rounded-xl border border-slate-800 bg-sky-50/70 p-3.5">
           <div className="text-xs font-bold text-slate-700">{t.totalBazar}</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{formatMoney(totalBazar)}</div>
         </div>
-        <div className="rounded-xl border-2 border-slate-900 bg-orange-50 p-3.5">
+        <div className="rounded-xl border border-slate-800 bg-orange-50/70 p-3.5">
           <div className="text-xs font-bold text-slate-700">{t.totalMeals}</div>
           <div className="mt-1 text-2xl font-bold text-slate-900">{formatNumber(totalMeals)}</div>
         </div>
-        <div className="rounded-xl border-2 border-slate-900 bg-sky-200 p-3.5">
-          <div className="text-xs font-bold text-slate-900">{t.mealRate}</div>
+        <div className="rounded-xl border border-slate-800 bg-sky-100 p-3.5">
+          <div className="text-xs font-bold text-slate-800">{t.mealRate}</div>
           <div className="mt-1 text-2xl font-bold text-slate-950">{formatMoney(mealRate)}</div>
         </div>
-        <div className="rounded-xl border-2 border-slate-900 bg-orange-200 p-3.5">
-          <div className="text-xs font-bold text-slate-900">{t.totalBasaVara}</div>
+        <div className="rounded-xl border border-slate-800 bg-orange-100 p-3.5">
+          <div className="text-xs font-bold text-slate-800">{t.totalBasaVara}</div>
           <div className="mt-1 text-2xl font-bold text-slate-950">{formatMoney(totalBasaVara)}</div>
         </div>
       </div>
 
-      {/* Calculation Table */}
-      <div className="overflow-hidden rounded-xl border-2 border-slate-900 bg-white">
-        <div className="border-b-2 border-slate-900 bg-sky-100 px-4 py-2.5 text-base font-bold text-slate-900">
-          {t.settlementTitle}
+      {/* Calculation Table + Download / Print Actions */}
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-sky-50 px-4 py-2.5">
+          <span className="text-base font-bold text-slate-900">{t.settlementTitle}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadFullHisabCsv(summary)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-orange-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-orange-600"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{t.downloadChart}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-sky-100"
+            >
+              <Printer className="h-3.5 w-3.5 text-sky-700" />
+              <span>{t.printChart}</span>
+            </button>
+          </div>
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-orange-100 text-slate-900">
+            <thead className="bg-orange-50 text-slate-900">
               <tr>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 font-bold">{t.member}</th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 font-bold">{t.member}</th>
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.bazarSpent}
                 </th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-center font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-center font-bold">
                   {t.totalMealCol}
                 </th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.mealCost}
                 </th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.mealBalance}
                 </th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.basaVaraShare}
                 </th>
-                <th className="border-b-2 border-r-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-r border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.paidAmount}
                 </th>
-                <th className="border-b-2 border-slate-900 px-3 py-2.5 text-right font-bold">
+                <th className="border-b border-slate-700 px-3 py-2.5 text-right font-bold">
                   {t.finalStatus}
                 </th>
               </tr>
@@ -238,30 +260,30 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
               {memberSummaries.map((m) => (
                 <tr
                   key={m.userId}
-                  className={m.userId === currentUser.id ? 'bg-sky-50' : 'hover:bg-orange-50/40'}
+                  className={m.userId === currentUser.id ? 'bg-sky-50/70' : 'hover:bg-orange-50/40'}
                 >
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 font-bold text-slate-900">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 font-bold text-slate-900">
                     {m.name}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-right font-bold">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-right font-bold">
                     {formatMoney(m.bazarSpent)}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-center font-bold">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-center font-bold">
                     {formatNumber(m.totalMeals)}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-right font-medium">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-right font-medium">
                     {formatMoney(m.mealCost)}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-right">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-right">
                     {renderBadge(m.mealBalance)}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-right font-medium">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-right font-medium">
                     {formatMoney(m.totalBasaVaraShare)}
                   </td>
-                  <td className="border-b-2 border-r-2 border-slate-900 px-3 py-2 text-right font-medium">
+                  <td className="border-b border-r border-slate-700 px-3 py-2 text-right font-medium">
                     {formatMoney(m.paidAmount)}
                   </td>
-                  <td className="border-b-2 border-slate-900 px-3 py-2 text-right">
+                  <td className="border-b border-slate-700 px-3 py-2 text-right">
                     {renderBadge(m.netTotalBalance)}
                   </td>
                 </tr>
@@ -272,11 +294,11 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
       </div>
 
       {/* Basa Vara & Bills */}
-      <form onSubmit={handleSaveBasaVara} className="rounded-xl border-2 border-slate-900 bg-white p-4">
+      <form onSubmit={handleSaveBasaVara} className="rounded-xl border border-slate-800 bg-white p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-slate-900">{t.basaVaraTitle}</h3>
-            <span className="inline-flex items-center gap-1 rounded border border-slate-900 bg-orange-100 px-2 py-0.5 text-xs font-bold text-slate-900">
+            <span className="inline-flex items-center gap-1 rounded border border-slate-700 bg-orange-50 px-2 py-0.5 text-xs font-bold text-slate-900">
               <Lock className="h-3 w-3" /> {t.adminOnlyBadge}
             </span>
           </div>
@@ -302,7 +324,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                 disabled={!isAdmin || form.split_mode === 'custom_rent'}
                 value={form.split_mode === 'custom_rent' ? effectiveHouseRent : form.house_rent}
                 onChange={(e) => updateField('house_rent', Number(e.target.value || 0))}
-                className="w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-base font-bold disabled:bg-slate-100"
+                className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-base font-bold disabled:bg-slate-100"
               />
             </div>
             <div>
@@ -316,7 +338,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                 disabled={!isAdmin}
                 value={totalUtilities}
                 onChange={(e) => updateSimpleUtilitiesTotal(e.target.value)}
-                className="w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-base font-bold disabled:bg-slate-100"
+                className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-base font-bold disabled:bg-slate-100"
               />
             </div>
           </div>
@@ -329,7 +351,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                   disabled={!isAdmin}
                   value={form.split_mode}
                   onChange={(e) => updateField('split_mode', e.target.value)}
-                  className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-xs font-bold disabled:bg-slate-100"
+                  className="w-full rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-xs font-bold disabled:bg-slate-100"
                 >
                   <option value="equal">{t.splitEqual}</option>
                   <option value="custom_rent">{t.splitCustom}</option>
@@ -344,7 +366,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                   disabled={!isAdmin || form.split_mode === 'custom_rent'}
                   value={form.split_mode === 'custom_rent' ? effectiveHouseRent : form.house_rent}
                   onChange={(e) => updateField('house_rent', Number(e.target.value || 0))}
-                  className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-sm font-bold disabled:bg-slate-100"
+                  className="w-full rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-sm font-bold disabled:bg-slate-100"
                 />
               </div>
               {billFields.map((bf) => (
@@ -357,7 +379,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                     disabled={!isAdmin}
                     value={form[bf.key]}
                     onChange={(e) => updateField(bf.key, Number(e.target.value || 0))}
-                    className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-sm font-bold disabled:bg-slate-100"
+                    className="w-full rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-sm font-bold disabled:bg-slate-100"
                   />
                 </div>
               ))}
@@ -366,7 +388,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
             {isAdmin && (
               <div className="grid gap-2 sm:grid-cols-4">
                 {memberShares.map((ms) => (
-                  <div key={ms.userId} className="rounded-lg border-2 border-slate-900 bg-sky-50 p-2.5">
+                  <div key={ms.userId} className="rounded-lg border border-slate-700 bg-sky-50/70 p-2.5">
                     <div className="mb-1.5 text-xs font-bold text-slate-900">{ms.name}</div>
                     {form.split_mode === 'custom_rent' && (
                       <div className="mb-1.5">
@@ -379,7 +401,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                           onChange={(e) =>
                             updateMemberShare(ms.userId, 'custom_rent', Number(e.target.value || 0))
                           }
-                          className="w-full rounded border-2 border-slate-900 bg-white px-2 py-1 text-xs font-bold"
+                          className="w-full rounded border border-slate-700 bg-white px-2 py-1 text-xs font-bold"
                         />
                       </div>
                     )}
@@ -393,7 +415,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
                         onChange={(e) =>
                           updateMemberShare(ms.userId, 'paid_amount', Number(e.target.value || 0))
                         }
-                        className="w-full rounded border-2 border-slate-900 bg-white px-2 py-1 text-xs font-bold"
+                        className="w-full rounded border border-slate-700 bg-white px-2 py-1 text-xs font-bold"
                       />
                     </div>
                   </div>
@@ -403,11 +425,11 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-slate-900 pt-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 pt-3">
           <button
             type="button"
             onClick={() => setShowDetailedBills((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-slate-900 bg-sky-100 px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-sky-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-sky-50 px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-sky-100"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             {showDetailedBills ? t.hideBillDetails : t.showBillDetails}
@@ -417,7 +439,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-slate-900 bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-orange-500 px-4 py-2 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-60"
             >
               <Save className="h-3.5 w-3.5" />
               {t.saveBasaVara}
@@ -430,7 +452,7 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
       {isAdmin && (
         <form
           onSubmit={handlePublishTemplate}
-          className="flex flex-wrap items-end gap-3 rounded-xl border-2 border-slate-900 bg-orange-50 p-4"
+          className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-800 bg-orange-50/70 p-4"
         >
           <div className="min-w-[220px] flex-1">
             <label className="mb-1 flex items-center gap-1.5 text-xs font-bold text-slate-900">
@@ -442,12 +464,12 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
               value={tplTitle}
               onChange={(e) => setTplTitle(e.target.value)}
               placeholder={lang === 'bn' ? 'যেমন: ৮ জনের ফ্ল্যাট টেমপ্লেট' : 'e.g. 8-Person Flat Template'}
-              className="w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-sm font-medium outline-none"
+              className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm font-medium outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded-lg border-2 border-slate-900 bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
+            className="rounded-lg border border-slate-800 bg-sky-600 px-4 py-2 text-sm font-bold text-white hover:bg-sky-700"
           >
             {t.publishTemplate}
           </button>

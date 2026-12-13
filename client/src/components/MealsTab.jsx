@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Save, Check } from 'lucide-react';
+import { Save, Check, Download } from 'lucide-react';
 import { api } from '../api.js';
 import { getMonthDays, formatNumber } from '../i18n.js';
+import { downloadFullHisabCsv } from '../lib/exportChart.js';
 
 export default function MealsTab({ summary, month, currentUser, t, onRefresh }) {
   const { members, meals, room } = summary;
@@ -145,14 +146,14 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
       {/* Upper Quick Upload Bar */}
       <form
         onSubmit={handleRangeUpload}
-        className="flex flex-wrap items-end gap-3 rounded-xl border-2 border-slate-900 bg-white p-4"
+        className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-800 bg-white p-4"
       >
         <div className="min-w-[140px] flex-1">
-          <label className="mb-1 block text-xs font-bold text-slate-900">{t.forMember}</label>
+          <label className="mb-1 block text-xs font-bold text-slate-800">{t.forMember}</label>
           <select
             value={rangeUserId}
             onChange={(e) => setRangeUserId(e.target.value)}
-            className="w-full rounded-lg border-2 border-slate-900 bg-sky-50 px-2.5 py-2 text-sm font-bold outline-none focus:bg-sky-100"
+            className="w-full rounded-lg border border-slate-700 bg-sky-50 px-2.5 py-2 text-sm font-bold outline-none focus:bg-sky-100"
           >
             {members.map((m) => (
               <option key={m.user_id} value={m.user_id}>
@@ -163,53 +164,53 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-bold text-slate-900">{t.fromDate}</label>
+          <label className="mb-1 block text-xs font-bold text-slate-800">{t.fromDate}</label>
           <input
             type="date"
             value={fromDate}
             min={`${month}-01`}
             max={days[days.length - 1]?.dateStr}
             onChange={(e) => setFromDate(e.target.value)}
-            className="rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:bg-sky-50"
+            className="rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:bg-sky-50"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-bold text-slate-900">{t.toDate}</label>
+          <label className="mb-1 block text-xs font-bold text-slate-800">{t.toDate}</label>
           <input
             type="date"
             value={toDate}
             min={`${month}-01`}
             max={days[days.length - 1]?.dateStr}
             onChange={(e) => setToDate(e.target.value)}
-            className="rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:bg-sky-50"
+            className="rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:bg-sky-50"
           />
         </div>
 
         {showLunch && (
           <div className="w-24">
-            <label className="mb-1 block text-xs font-bold text-slate-900">{t.lunch}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-800">{t.lunch}</label>
             <input
               type="number"
               min="0"
               step="1"
               value={rangeLunch}
               onChange={(e) => setRangeLunch(Math.max(0, Math.round(Number(e.target.value) || 0)))}
-              className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-center text-sm font-bold outline-none focus:bg-sky-50"
+              className="w-full rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-center text-sm font-bold outline-none focus:bg-sky-50"
             />
           </div>
         )}
 
         {showDinner && (
           <div className="w-24">
-            <label className="mb-1 block text-xs font-bold text-slate-900">{t.dinner}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-800">{t.dinner}</label>
             <input
               type="number"
               min="0"
               step="1"
               value={rangeDinner}
               onChange={(e) => setRangeDinner(Math.max(0, Math.round(Number(e.target.value) || 0)))}
-              className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-center text-sm font-bold outline-none focus:bg-sky-50"
+              className="w-full rounded-lg border border-slate-700 bg-white px-2.5 py-2 text-center text-sm font-bold outline-none focus:bg-sky-50"
             />
           </div>
         )}
@@ -217,7 +218,7 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-slate-900 bg-orange-500 px-4 py-2 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-orange-500 px-4 py-2 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           <span>{t.applyDays}</span>
@@ -231,13 +232,13 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
       </form>
 
       {/* Excel-Style DAILY MEAL Sheet */}
-      <div className="overflow-hidden rounded-xl border-2 border-slate-900 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-900 bg-sky-100 px-3.5 py-2.5">
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 bg-sky-50 px-3.5 py-2.5">
           <div className="flex items-center gap-3">
             <span className="text-base font-bold tracking-wide text-slate-900">
               {t.dailyMealSheetTitle}
             </span>
-            <span className="text-xs font-bold text-slate-700">
+            <span className="text-xs font-semibold text-slate-600">
               (
               {mealMode === 'lunch_dinner'
                 ? 'L = ' + t.lunch + ', D = ' + t.dinner
@@ -248,7 +249,16 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => downloadFullHisabCsv(summary)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-orange-50 px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-orange-100"
+            >
+              <Download className="h-3.5 w-3.5 text-orange-600" />
+              <span>{t.downloadChart}</span>
+            </button>
+
             {dirtyKeys.size > 0 && (
               <span className="text-xs font-bold text-orange-700">
                 {dirtyKeys.size} {t.unsavedChanges}
@@ -258,7 +268,7 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
               type="button"
               disabled={saving || dirtyKeys.size === 0}
               onClick={handleSaveSheet}
-              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-slate-900 bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-sky-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-40"
             >
               <Save className="h-3.5 w-3.5" />
               {t.saveSheetBtn}
@@ -268,26 +278,26 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
 
         <div className="max-h-[600px] overflow-auto">
           <table className="w-full border-collapse text-sm">
-            <thead className="sticky top-0 z-20 bg-orange-100 text-slate-900">
+            <thead className="sticky top-0 z-20 bg-orange-50 text-slate-900">
               <tr>
-                <th className="sticky left-0 z-30 border-b-2 border-r-2 border-slate-900 bg-sky-200 px-3 py-2 text-left font-bold">
+                <th className="sticky left-0 z-30 border-b border-r border-slate-700 bg-sky-100 px-3 py-2 text-left font-bold">
                   {t.dateCol}
                 </th>
                 {members.map((m) => (
                   <th
                     key={m.user_id}
-                    className="min-w-[96px] border-b-2 border-r-2 border-slate-900 bg-orange-100 px-2 py-2 text-center font-bold"
+                    className="min-w-[96px] border-b border-r border-slate-700 bg-orange-50 px-2 py-2 text-center font-bold"
                   >
                     <div>{m.name}</div>
                     {showLunch && showDinner && (
-                      <div className="mt-0.5 flex justify-around text-xs font-bold text-slate-700">
+                      <div className="mt-0.5 flex justify-around text-xs font-semibold text-slate-600">
                         <span>L</span>
                         <span>D</span>
                       </div>
                     )}
                   </th>
                 ))}
-                <th className="border-b-2 border-slate-900 bg-orange-200 px-3 py-2 text-center font-bold text-slate-900">
+                <th className="border-b border-slate-700 bg-orange-100 px-3 py-2 text-center font-bold text-slate-900">
                   {t.mealPerDayCol}
                 </th>
               </tr>
@@ -297,8 +307,8 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
               {days.map((d) => {
                 const isToday = d.dateStr === defaultDay;
                 return (
-                  <tr key={d.dateStr} className={isToday ? 'bg-orange-50' : 'hover:bg-sky-50/40'}>
-                    <td className="sticky left-0 z-10 whitespace-nowrap border-b-2 border-r-2 border-slate-900 bg-sky-50 px-3 py-1.5 font-bold text-slate-900">
+                  <tr key={d.dateStr} className={isToday ? 'bg-orange-50/60' : 'hover:bg-sky-50/40'}>
+                    <td className="sticky left-0 z-10 whitespace-nowrap border-b border-r border-slate-700 bg-sky-50/80 px-3 py-1.5 font-semibold text-slate-900">
                       {d.shortLabel}
                     </td>
 
@@ -308,8 +318,8 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
                       return (
                         <td
                           key={m.user_id}
-                          className={`border-b-2 border-r-2 border-slate-900 p-1 text-center ${
-                            isDirty ? 'bg-orange-100' : ''
+                          className={`border-b border-r border-slate-700 p-1 text-center ${
+                            isDirty ? 'bg-orange-50' : ''
                           }`}
                         >
                           <div className="flex items-center justify-center gap-1">
@@ -320,10 +330,10 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
                                 step="1"
                                 value={cell.lunch}
                                 onChange={(e) => updateCell(m.user_id, d.dateStr, 'lunch', e.target.value)}
-                                className="w-11 rounded border-2 border-slate-900 bg-white py-1 text-center font-bold text-slate-900 outline-none focus:bg-sky-100"
+                                className="w-11 rounded border border-slate-600 bg-white py-1 text-center font-bold text-slate-900 outline-none focus:bg-sky-50"
                               />
                             )}
-                            {showLunch && showDinner && <span className="font-bold text-slate-900">|</span>}
+                            {showLunch && showDinner && <span className="font-semibold text-slate-500">|</span>}
                             {showDinner && (
                               <input
                                 type="number"
@@ -331,7 +341,7 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
                                 step="1"
                                 value={cell.dinner}
                                 onChange={(e) => updateCell(m.user_id, d.dateStr, 'dinner', e.target.value)}
-                                className="w-11 rounded border-2 border-slate-900 bg-white py-1 text-center font-bold text-slate-900 outline-none focus:bg-sky-100"
+                                className="w-11 rounded border border-slate-600 bg-white py-1 text-center font-bold text-slate-900 outline-none focus:bg-sky-50"
                               />
                             )}
                           </div>
@@ -339,7 +349,7 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
                       );
                     })}
 
-                    <td className="border-b-2 border-slate-900 bg-orange-50 px-3 py-1.5 text-center font-bold text-slate-900">
+                    <td className="border-b border-slate-700 bg-orange-50/60 px-3 py-1.5 text-center font-bold text-slate-900">
                       {formatNumber(totals.byDay[d.dateStr] || 0)}
                     </td>
                   </tr>
@@ -347,20 +357,20 @@ export default function MealsTab({ summary, month, currentUser, t, onRefresh }) 
               })}
             </tbody>
 
-            <tfoot className="sticky bottom-0 z-20 border-t-2 border-slate-900 font-bold text-slate-900">
+            <tfoot className="sticky bottom-0 z-20 border-t border-slate-800 font-bold text-slate-900">
               <tr>
-                <td className="sticky left-0 z-30 border-r-2 border-slate-900 bg-sky-200 px-3 py-2.5">
+                <td className="sticky left-0 z-30 border-r border-slate-700 bg-sky-100 px-3 py-2.5">
                   {t.totalMealRow}
                 </td>
                 {members.map((m) => (
                   <td
                     key={m.user_id}
-                    className="border-r-2 border-slate-900 bg-orange-200 px-2 py-2.5 text-center"
+                    className="border-r border-slate-700 bg-orange-100 px-2 py-2.5 text-center"
                   >
                     {formatNumber(totals.byMember[m.user_id] || 0)}
                   </td>
                 ))}
-                <td className="bg-sky-300 px-3 py-2.5 text-center">{formatNumber(totals.grand)}</td>
+                <td className="bg-sky-100 px-3 py-2.5 text-center">{formatNumber(totals.grand)}</td>
               </tr>
             </tfoot>
           </table>

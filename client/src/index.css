@@ -23,21 +23,34 @@
   }
 }
 
-/* Clean minimal scrollbars */
+/* Gentle scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f9ff;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #38bdf8;
+  background: #93c5fd;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #38bdf8;
+}
+
+@media print {
+  header,
+  form,
+  button {
+    display: none !important;
+  }
+  .max-h-\[600px\],
+  .max-h-\[460px\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
 }
