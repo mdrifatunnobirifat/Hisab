@@ -9,7 +9,6 @@ import {
   Users,
   ChevronDown,
   DoorOpen,
-  Type,
 } from 'lucide-react';
 import { api, getToken, setToken } from './api.js';
 import { translations } from './i18n.js';
@@ -29,7 +28,6 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [lang, setLang] = useState(() => localStorage.getItem('hisab_lang') || 'en');
-  const [textSize, setTextSize] = useState(() => localStorage.getItem('hisab_text_size') || 'large');
 
   const [roomsData, setRoomsData] = useState({ myRooms: [], discoverRooms: [] });
   const [selectedRoomId, setSelectedRoomId] = useState(null);
@@ -44,22 +42,11 @@ export default function App() {
 
   const t = translations[lang] || translations.en;
 
-  useEffect(() => {
-    document.documentElement.dataset.textSize = textSize;
-    localStorage.setItem('hisab_text_size', textSize);
-  }, [textSize]);
-
-  const cycleTextSize = () => {
-    setTextSize((prev) => (prev === 'normal' ? 'large' : prev === 'large' ? 'xlarge' : 'normal'));
-  };
-
-  const sizeBadge = textSize === 'normal' ? 'A' : textSize === 'large' ? 'A+' : 'A++';
-
   const handleSetLang = async (nextLang) => {
     setLang(nextLang);
     localStorage.setItem('hisab_lang', nextLang);
     if (user) {
-      api.setLang(nextLang).catch(() => { });
+      api.setLang(nextLang).catch(() => {});
     }
   };
 
@@ -164,8 +151,8 @@ export default function App() {
       <AuthScreen
         lang={lang}
         setLang={handleSetLang}
-        textSize={textSize}
-        onCycleTextSize={cycleTextSize}
+        textSize="normal"
+        onCycleTextSize={() => {}}
         t={t}
         onAuthenticated={handleAuthenticated}
         onSelectTemplateBeforeAuth={(tplId) => {
@@ -192,7 +179,7 @@ export default function App() {
 
   return (
     <div className={`min-h-screen bg-white text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
-      {/* Minimal Top Bar */}
+      {/* Single Clean Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5">
@@ -237,23 +224,14 @@ export default function App() {
                 setPendingJoinName('');
                 setShowLobby((v) => !v);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold ${showLobby || !selectedRoomId
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                }`}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold ${
+                showLobby || !selectedRoomId
+                  ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
             >
               <DoorOpen className="h-4 w-4 text-emerald-600" />
               <span>{t.myRooms}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={cycleTextSize}
-              title={t.textSizeBtn}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
-            >
-              <Type className="h-4 w-4 text-emerald-600" />
-              <span>{sizeBadge}</span>
             </button>
 
             <button
@@ -277,7 +255,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
         {showLobby || !selectedRoomId ? (
           <RoomLobby
             roomsData={roomsData}
@@ -294,56 +272,41 @@ export default function App() {
           />
         ) : (
           <div className="space-y-4">
-            {/* Compact Room & Month Bar + Sheet Tabs */}
-            {summary && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-base font-bold text-slate-900">{summary.room.name}</h2>
-                  <span className="rounded bg-white px-2 py-0.5 font-mono text-xs font-bold text-slate-700 ring-1 ring-slate-200">
-                    {summary.room.room_code}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-500">
-                    ({summary.members.length} {lang === 'bn' ? 'জন' : 'members'})
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <label className="text-xs font-bold text-slate-600">{t.selectMonth}:</label>
-                  <input
-                    type="month"
-                    value={month}
-                    onChange={(e) => setMonth(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm font-bold text-slate-900"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Excel Sheet Tabs */}
-            <div className="flex gap-1.5 overflow-x-auto border-b border-slate-200 pb-2">
-              {tabs.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${active
-                      ? 'bg-emerald-600 text-white'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            {/* Single Combined Tabs + Month Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+              <div className="flex gap-1.5 overflow-x-auto">
+                {tabs.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
+                        active
+                          ? 'bg-emerald-600 text-white'
+                          : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                       }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{tab.label}</span>
-                    {tab.badge > 0 && (
-                      <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-xs font-bold text-slate-900">
-                        {tab.badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+                    >
+                      <Icon className="h-4 w-4" />
+                      <span>{tab.label}</span>
+                      {tab.badge > 0 && (
+                        <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-xs font-bold text-slate-900">
+                          {tab.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <input
+                type="month"
+                value={month}
+                onChange={(e) => setMonth(e.target.value)}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-900 outline-none focus:border-emerald-600"
+              />
             </div>
 
             {summaryLoading && !summary ? (

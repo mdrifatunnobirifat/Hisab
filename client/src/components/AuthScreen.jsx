@@ -100,16 +100,6 @@ export default function AuthScreen({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={onCycleTextSize}
-              title={t.textSizeBtn}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              <Type className="h-4 w-4 text-emerald-600" />
-              <span>{sizeBadge}</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50"
             >
