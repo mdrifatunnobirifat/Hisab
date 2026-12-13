@@ -11,7 +11,7 @@ function formatBazarList(rawItems) {
     .map((part) => `- ${part.replace(/\s*--\s*/g, ' -- ')}`);
 }
 
-export default function BazarTab({ summary, month, currentUser, t, lang, onRefresh }) {
+export default function BazarTab({ summary, month, currentUser, t, onRefresh }) {
   const { members, bazarEntries, calculations, room } = summary;
   const days = useMemo(() => getMonthDays(month), [month]);
 
@@ -133,31 +133,31 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
   return (
     <div className="space-y-4">
       {/* Simple Bazar Upload Form */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border-2 border-slate-900 bg-white p-4">
         {error && (
-          <div className="mb-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+          <div className="mb-3 rounded-lg border-2 border-rose-700 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-800">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-12 sm:items-end">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">{t.bazarDate}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-900">{t.bazarDate}</label>
             <input
               type="date"
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm outline-none focus:border-emerald-600"
+              className="w-full rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:bg-sky-50"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">{t.whoDidBazar}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-900">{t.whoDidBazar}</label>
             <select
               value={buyerUserId}
               onChange={(e) => setBuyerUserId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm font-semibold outline-none focus:border-emerald-600"
+              className="w-full rounded-lg border-2 border-slate-900 bg-sky-50 px-2.5 py-2 text-sm font-bold outline-none focus:bg-sky-100"
             >
               {members.map((m) => (
                 <option key={m.user_id} value={m.user_id}>
@@ -168,21 +168,19 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
           </div>
 
           <div className="sm:col-span-5">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">{t.bazarItems}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-900">{t.bazarItems}</label>
             <input
               type="text"
               required
               value={items}
               onChange={(e) => setItems(e.target.value)}
-              placeholder={
-                lang === 'bn' ? 'rice -- 120, mach -- 200' : 'rice -- 120, mach -- 200'
-              }
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600"
+              placeholder="rice -- 120, mach -- 200"
+              className="w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-sm font-medium outline-none focus:bg-sky-50"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-semibold text-slate-600">{t.bazarAmount}</label>
+            <label className="mb-1 block text-xs font-bold text-slate-900">{t.bazarAmount}</label>
             <input
               type="number"
               required
@@ -191,7 +189,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="500"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold outline-none focus:border-emerald-600"
+              className="w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-sm font-bold outline-none focus:bg-sky-50"
             />
           </div>
 
@@ -199,7 +197,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="w-full rounded-lg border-2 border-slate-900 bg-orange-500 px-3 py-2 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60"
             >
               {editingId ? t.updateBazar : t.saveBazar}
             </button>
@@ -207,7 +205,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold"
+                className="rounded-lg border-2 border-slate-900 bg-white px-2.5 py-2 text-xs font-bold"
               >
                 {t.cancel}
               </button>
@@ -217,23 +215,23 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
 
         {/* Clean WhatsApp Preview */}
         {lastWhatsappText && (
-          <div className="mt-4 flex flex-col justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 sm:flex-row sm:items-start">
-            <pre className="whitespace-pre-wrap font-sans text-sm text-slate-800">
+          <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border-2 border-slate-900 bg-sky-50 p-3.5 sm:flex-row sm:items-start">
+            <pre className="whitespace-pre-wrap font-sans text-sm font-medium text-slate-900">
               {lastWhatsappText}
             </pre>
             <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => copyWhatsapp(lastWhatsappText)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-900 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 hover:bg-orange-100"
               >
-                {copiedWa ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedWa ? <Check className="h-3.5 w-3.5 text-sky-700" /> : <Copy className="h-3.5 w-3.5" />}
                 {copiedWa ? t.copied : 'Copy'}
               </button>
               <button
                 type="button"
                 onClick={() => shareWhatsapp(lastWhatsappText)}
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-900 bg-sky-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-sky-700"
               >
                 <Share2 className="h-3.5 w-3.5" />
                 WhatsApp
@@ -244,25 +242,25 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
       </div>
 
       {/* Excel-Style BAZAR Sheet */}
-      <div className="overflow-hidden rounded-xl border border-slate-300 bg-white">
-        <div className="flex items-center justify-between border-b border-slate-300 bg-slate-50 px-3 py-2">
-          <span className="text-sm font-bold text-slate-900">{t.bazarSheetTitle}</span>
-          <span className="text-sm font-bold text-emerald-700">
+      <div className="overflow-hidden rounded-xl border-2 border-slate-900 bg-white">
+        <div className="flex items-center justify-between border-b-2 border-slate-900 bg-sky-100 px-3.5 py-2.5">
+          <span className="text-base font-bold text-slate-900">{t.bazarSheetTitle}</span>
+          <span className="text-base font-bold text-slate-900">
             {t.totalBazar}: {formatMoney(calculations.totalBazar)}
           </span>
         </div>
 
         <div className="max-h-[460px] overflow-auto">
-          <table className="w-full border-collapse text-xs sm:text-sm">
-            <thead className="sticky top-0 z-20 bg-slate-100 text-slate-900">
+          <table className="w-full border-collapse text-sm">
+            <thead className="sticky top-0 z-20 bg-orange-100 text-slate-900">
               <tr>
-                <th className="sticky left-0 z-30 border-b border-r border-slate-300 bg-emerald-100 px-2.5 py-2 text-left font-bold">
+                <th className="sticky left-0 z-30 border-b-2 border-r-2 border-slate-900 bg-sky-200 px-3 py-2 text-left font-bold">
                   {t.dateCol}
                 </th>
                 {members.map((m) => (
                   <th
                     key={m.user_id}
-                    className="min-w-[80px] border-b border-r border-slate-300 bg-slate-100 px-2.5 py-2 text-right font-bold"
+                    className="min-w-[90px] border-b-2 border-r-2 border-slate-900 bg-orange-100 px-3 py-2 text-right font-bold"
                   >
                     {m.name}
                   </th>
@@ -274,8 +272,8 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                 const rowMap = matrix.map[d.dateStr] || {};
                 const isToday = d.dateStr === defaultDate;
                 return (
-                  <tr key={d.dateStr} className={isToday ? 'bg-amber-50/40' : 'hover:bg-slate-50'}>
-                    <td className="sticky left-0 z-10 whitespace-nowrap border-b border-r border-slate-300 bg-emerald-50/80 px-2.5 py-1.5 font-semibold text-slate-800">
+                  <tr key={d.dateStr} className={isToday ? 'bg-orange-50' : 'hover:bg-sky-50/40'}>
+                    <td className="sticky left-0 z-10 whitespace-nowrap border-b-2 border-r-2 border-slate-900 bg-sky-50 px-3 py-1.5 font-bold text-slate-900">
                       {d.shortLabel}
                     </td>
                     {members.map((m) => {
@@ -283,7 +281,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                       return (
                         <td
                           key={m.user_id}
-                          className="border-b border-r border-slate-200 px-2.5 py-1.5 text-right font-medium text-slate-900"
+                          className="border-b-2 border-r-2 border-slate-900 px-3 py-1.5 text-right font-bold text-slate-900"
                         >
                           {val ? val : ''}
                         </td>
@@ -293,15 +291,15 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                 );
               })}
             </tbody>
-            <tfoot className="sticky bottom-0 z-20 border-t-2 border-slate-400 font-bold text-slate-900">
+            <tfoot className="sticky bottom-0 z-20 border-t-2 border-slate-900 font-bold text-slate-900">
               <tr>
-                <td className="sticky left-0 z-30 border-r border-slate-300 bg-emerald-200 px-2.5 py-2">
+                <td className="sticky left-0 z-30 border-r-2 border-slate-900 bg-sky-200 px-3 py-2.5">
                   {t.totalBazarRow}
                 </td>
                 {members.map((m) => (
                   <td
                     key={m.user_id}
-                    className="border-r border-slate-300 bg-emerald-100 px-2.5 py-2 text-right"
+                    className="border-r-2 border-slate-900 bg-orange-200 px-3 py-2.5 text-right"
                   >
                     {formatMoney(matrix.memberTotals[m.user_id] || 0)}
                   </td>
@@ -314,7 +312,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
 
       {/* Simple Bazar List */}
       {bazarEntries.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+        <div className="divide-y-2 divide-slate-800 rounded-xl border-2 border-slate-900 bg-white">
           {bazarEntries.map((entry) => {
             const canModify =
               room.is_admin ||
@@ -331,10 +329,10 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                 className="flex flex-col justify-between gap-2 px-4 py-3 sm:flex-row sm:items-center"
               >
                 <div className="text-sm">
-                  <span className="font-mono text-xs font-bold text-slate-500">{entry.date}</span>
+                  <span className="font-mono text-xs font-bold text-slate-700">{entry.date}</span>
                   <span className="mx-2 font-bold text-slate-900">{entry.buyer_name}</span>
-                  <span className="font-bold text-emerald-700">{formatMoney(entry.amount)}</span>
-                  <div className="mt-0.5 text-xs text-slate-600">
+                  <span className="font-bold text-sky-700">{formatMoney(entry.amount)}</span>
+                  <div className="mt-0.5 text-xs font-medium text-slate-700">
                     {formatBazarList(entry.items).join(' · ')}
                   </div>
                 </div>
@@ -343,7 +341,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                   <button
                     type="button"
                     onClick={() => shareWhatsapp(waMsg)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100"
+                    className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-900 bg-sky-500 px-2.5 py-1 text-xs font-bold text-white hover:bg-sky-600"
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     WhatsApp
@@ -354,7 +352,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                         type="button"
                         onClick={() => startEdit(entry)}
                         title={t.edit}
-                        className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:text-emerald-700"
+                        className="rounded-lg border-2 border-slate-900 bg-orange-50 p-1.5 text-slate-900 hover:bg-orange-100"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
@@ -362,7 +360,7 @@ export default function BazarTab({ summary, month, currentUser, t, lang, onRefre
                         type="button"
                         onClick={() => handleDelete(entry.id)}
                         title={t.delete}
-                        className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:text-rose-700"
+                        className="rounded-lg border-2 border-slate-900 bg-white p-1.5 text-rose-700 hover:bg-rose-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

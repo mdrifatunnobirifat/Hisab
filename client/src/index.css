@@ -1,32 +1,43 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    font-size: 18px;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
     background-color: #ffffff;
     color: #0f172a;
+    line-height: 1.6;
   }
 
   .font-bn {
     font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
+
+  input,
+  select,
+  button {
+    font-size: inherit;
+  }
 }
 
-/* Clean minimal scrollbars for meal table */
+/* Clean minimal scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: #f0f9ff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #38bdf8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #0284c7;
 }

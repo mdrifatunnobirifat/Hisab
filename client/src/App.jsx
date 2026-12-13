@@ -140,7 +140,7 @@ export default function App() {
 
   if (authLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white text-base text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-sky-50 text-base font-bold text-slate-800">
         Loading...
       </div>
     );
@@ -151,8 +151,6 @@ export default function App() {
       <AuthScreen
         lang={lang}
         setLang={handleSetLang}
-        textSize="normal"
-        onCycleTextSize={() => {}}
         t={t}
         onAuthenticated={handleAuthenticated}
         onSelectTemplateBeforeAuth={(tplId) => {
@@ -178,21 +176,21 @@ export default function App() {
   ];
 
   return (
-    <div className={`min-h-screen bg-white text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
+    <div className={`min-h-screen bg-gradient-to-b from-sky-50/60 via-white to-orange-50/40 text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
       {/* Single Clean Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <header className="sticky top-0 z-30 border-b-2 border-slate-900 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setShowLobby(false)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-slate-900 bg-sky-500 text-white"
             >
               <FileSpreadsheet className="h-5 w-5" />
             </button>
             <div>
               <span className="text-lg font-bold text-slate-900">{t.appName}</span>
-              <span className="ml-2 text-xs font-medium text-slate-500">{user.name}</span>
+              <span className="ml-2 text-xs font-semibold text-slate-600">{user.name}</span>
             </div>
           </div>
 
@@ -205,7 +203,7 @@ export default function App() {
                     setSelectedRoomId(Number(e.target.value));
                     setShowLobby(false);
                   }}
-                  className="appearance-none rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-sm font-bold text-slate-800 outline-none focus:border-emerald-600"
+                  className="appearance-none rounded-xl border-2 border-slate-900 bg-sky-50 py-1.5 pl-3 pr-8 text-sm font-bold text-slate-900 outline-none focus:bg-sky-100"
                 >
                   {approvedRooms.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -213,7 +211,7 @@ export default function App() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-900" />
               </div>
             )}
 
@@ -224,22 +222,22 @@ export default function App() {
                 setPendingJoinName('');
                 setShowLobby((v) => !v);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border-2 border-slate-900 px-3 py-1.5 text-sm font-bold ${
                 showLobby || !selectedRoomId
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'bg-orange-500 text-white'
+                  : 'bg-orange-100 text-slate-900 hover:bg-orange-200'
               }`}
             >
-              <DoorOpen className="h-4 w-4 text-emerald-600" />
+              <DoorOpen className="h-4 w-4" />
               <span>{t.myRooms}</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleSetLang(lang === 'en' ? 'bn' : 'en')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-sky-100 px-3 py-1.5 text-sm font-bold text-slate-900 hover:bg-sky-200"
             >
-              <Languages className="h-4 w-4 text-emerald-600" />
+              <Languages className="h-4 w-4 text-sky-700" />
               <span>{t.switchLang}</span>
             </button>
 
@@ -247,7 +245,7 @@ export default function App() {
               type="button"
               onClick={handleLogout}
               title={t.logout}
-              className="inline-flex items-center rounded-lg border border-slate-300 bg-white p-1.5 text-slate-600 hover:bg-rose-50 hover:text-rose-700"
+              className="inline-flex items-center rounded-xl border-2 border-slate-900 bg-white p-2 text-slate-900 hover:bg-rose-100 hover:text-rose-800"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -273,8 +271,8 @@ export default function App() {
         ) : (
           <div className="space-y-4">
             {/* Single Combined Tabs + Month Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-              <div className="flex gap-1.5 overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-900 pb-3">
+              <div className="flex gap-2 overflow-x-auto">
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -283,16 +281,16 @@ export default function App() {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
+                      className={`inline-flex shrink-0 items-center gap-2 rounded-xl border-2 border-slate-900 px-4 py-2 text-sm font-bold transition ${
                         active
-                          ? 'bg-emerald-600 text-white'
-                          : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                          ? 'bg-sky-600 text-white'
+                          : 'bg-white text-slate-900 hover:bg-orange-100'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                       <span>{tab.label}</span>
                       {tab.badge > 0 && (
-                        <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-xs font-bold text-slate-900">
+                        <span className="rounded-full border border-slate-900 bg-orange-400 px-1.5 py-0.5 text-xs font-bold text-slate-950">
                           {tab.badge}
                         </span>
                       )}
@@ -305,12 +303,12 @@ export default function App() {
                 type="month"
                 value={month}
                 onChange={(e) => setMonth(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-900 outline-none focus:border-emerald-600"
+                className="rounded-xl border-2 border-slate-900 bg-orange-50 px-3 py-1.5 text-sm font-bold text-slate-900 outline-none focus:bg-orange-100"
               />
             </div>
 
             {summaryLoading && !summary ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+              <div className="rounded-xl border-2 border-slate-900 bg-white p-8 text-center text-base font-semibold text-slate-700">
                 Loading...
               </div>
             ) : summary ? (
