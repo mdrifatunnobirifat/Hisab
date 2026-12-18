@@ -431,8 +431,8 @@ app.post('/api/rooms/:roomId/requests/:memberId/decide', requireRoomAdmin, (req,
     req.body?.decision === 'approved'
       ? 'approved'
       : req.body?.decision === 'rejected'
-      ? 'rejected'
-      : null;
+        ? 'rejected'
+        : null;
   if (!decision) {
     return res.status(400).json({ error: 'Decision must be approved or rejected' });
   }

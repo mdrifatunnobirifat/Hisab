@@ -32,7 +32,7 @@ export default function AuthScreen({
     api
       .getPublicHome()
       .then((d) => setPublicData({ rooms: d.rooms || [], templates: d.templates || [] }))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   async function handleSubmit(e) {
@@ -56,8 +56,8 @@ export default function AuthScreen({
     m === 'lunch_only'
       ? t.mealModeLunchOnly
       : m === 'dinner_only'
-      ? t.mealModeDinnerOnly
-      : t.mealModeLunchDinner;
+        ? t.mealModeDinnerOnly
+        : t.mealModeLunchDinner;
 
   return (
     <div className={`min-h-screen bg-gradient-to-b from-sky-50/50 via-white to-orange-50/30 text-slate-900 ${lang === 'bn' ? 'font-bn' : ''}`}>
@@ -200,11 +200,10 @@ export default function AuthScreen({
                   setMode('login');
                   setError('');
                 }}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${
-                  mode === 'login'
+                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${mode === 'login'
                     ? 'border border-slate-800 bg-sky-600 text-white'
                     : 'text-slate-800 hover:bg-sky-100'
-                }`}
+                  }`}
               >
                 <LogIn className="h-4 w-4" />
                 {t.login}
@@ -215,11 +214,10 @@ export default function AuthScreen({
                   setMode('register');
                   setError('');
                 }}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${
-                  mode === 'register'
+                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-bold transition ${mode === 'register'
                     ? 'border border-slate-800 bg-orange-500 text-white'
                     : 'text-slate-800 hover:bg-orange-100'
-                }`}
+                  }`}
               >
                 <UserPlus className="h-4 w-4" />
                 {t.register}
@@ -276,9 +274,8 @@ export default function AuthScreen({
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full rounded-xl border border-slate-800 px-4 py-3 text-base font-bold text-white disabled:opacity-60 ${
-                  mode === 'login' ? 'bg-sky-600 hover:bg-sky-700' : 'bg-orange-500 hover:bg-orange-600'
-                }`}
+                className={`w-full rounded-xl border border-slate-800 px-4 py-3 text-base font-bold text-white disabled:opacity-60 ${mode === 'login' ? 'bg-sky-600 hover:bg-sky-700' : 'bg-orange-500 hover:bg-orange-600'
+                  }`}
               >
                 {loading ? '...' : mode === 'login' ? t.login : t.register}
               </button>
