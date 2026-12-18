@@ -313,6 +313,10 @@ export default function OverviewTab({ summary, month, t, lang, currentUser, onRe
           <p className="mb-3 text-xs font-bold text-orange-700">{t.memberViewOnlyHint}</p>
         )}
 
+        <div className="mb-3 rounded-lg border border-slate-700 bg-sky-50 px-3 py-2 text-xs font-semibold text-slate-800">
+          {t.basaVaraTotalHint}
+        </div>
+
         {!showDetailedBills ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <div>

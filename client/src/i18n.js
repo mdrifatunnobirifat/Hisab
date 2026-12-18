@@ -117,6 +117,8 @@ export const translations = {
 
     // Basa Vara Controls
     basaVaraTitle: 'Basa Vara & Bills',
+    basaVaraTotalHint:
+      'Please enter the TOTAL amount for the whole flat (Wi-Fi, Electricity, Bua, Service Charge, Water, Gas, etc.) — NOT a single seat cost. The system divides it among members automatically.',
     adminOnlyBadge: 'Admin Only',
     memberViewOnlyHint: 'Only the Room Admin can edit Basa Vara & Bills.',
     houseRent: 'House Rent',
@@ -262,6 +264,8 @@ export const translations = {
     settled: 'সমান',
 
     basaVaraTitle: 'বাসা ভাড়া ও বিল',
+    basaVaraTotalHint:
+      'অনুগ্রহ করে পুরো ফ্ল্যাটের মোট বিল (ওয়াই-ফাই, বিদ্যুৎ, বুয়া, সার্ভিস চার্জ, পানি, গ্যাস ইত্যাদি) লিখুন — একজনের সিটের অংশ নয়। সিস্টেম স্বয়ংক্রিয়ভাবে সবার মাঝে ভাগ করে নেবে।',
     adminOnlyBadge: 'শুধু অ্যাডমিন',
     memberViewOnlyHint: 'শুধুমাত্র রুম অ্যাডমিন বাসা ভাড়া ও বিল আপডেট করতে পারবেন।',
     houseRent: 'বাসা ভাড়া',
